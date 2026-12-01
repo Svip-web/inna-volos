@@ -147,8 +147,8 @@ test('responsive hero preloads match the picture candidates and do not double-fe
 });
 
 test('the approved real speaker photo replaces every portrait slot and responsive hero source', async () => {
-  const speakerFile = /^assets\/inna-speaker-v1-(?:128|256|320|480|640|853)\.webp$/;
-  const speakerCandidate = /^assets\/inna-speaker-v1-(128|256|320|480|640|853)\.webp\s+\1w$/;
+  const speakerFile = /^assets\/inna-speaker-cutout-v2-(?:128|256|320|480|640|853)\.webp$/;
+  const speakerCandidate = /^assets\/inna-speaker-cutout-v2-(128|256|320|480|640|853)\.webp\s+\1w$/;
   for (const root of [sourceRoot, servedRoot]) {
     const document = await readFile(new URL('index.html', root), 'utf8');
     const activeDocument = document.replace(/<!--[\s\S]*?-->/g, '');

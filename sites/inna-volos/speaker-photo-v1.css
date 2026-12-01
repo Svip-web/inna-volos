@@ -1,27 +1,33 @@
-/* The supplied studio photograph is used without retouch or generated pixels. */
+/* Real speaker cutout over the established emerald and neural artwork. */
 .hero {
   background:
-    linear-gradient(90deg, rgba(0, 35, 27, .94), rgba(0, 35, 27, .72)),
-    url("assets/requests-neural-background-v1.webp") center / cover,
+    linear-gradient(90deg, #002d22 12%, rgba(0, 45, 34, .78) 43%, rgba(0, 45, 34, .08)),
+    url("assets/inna-neural-room-v2-1672.webp") center / cover,
     #002d22;
 }
 
+.hero::before { z-index: 0; background: none; }
+
 .hero > .hero-media {
-  inset: 104px 0 0 auto;
-  width: 50%;
-  height: calc(100% - 104px);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%);
-  mask-image: linear-gradient(90deg, transparent, #000 18%);
+  z-index: 1;
+  inset: 124px max(0px, calc((100vw - 1480px) / 2)) 0 auto;
+  width: min(48%, 760px);
+  height: calc(100% - 124px);
+  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent);
+  mask-image: linear-gradient(180deg, #000 80%, transparent);
 }
 
-.hero > .hero-media > .hero-image { object-position: 50% 0%; }
+.hero > .hero-media > .hero-image {
+  object-fit: cover;
+  object-position: 50% 0%;
+}
 
-.hero > .hero-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, #002d22, transparent 36px);
+.hero > .hero-media::after { display: none; }
+
+#problem .problem-editorial .problem-visual {
+  background:
+    radial-gradient(ellipse at 65% 24%, rgba(223, 181, 98, .17), transparent 62%),
+    linear-gradient(150deg, #174c3b, #052f24);
 }
 
 #problem .problem-editorial .problem-editorial-photo { object-position: 50% 0%; }
@@ -41,60 +47,78 @@
   transform: none;
 }
 
-.about .about-media {
-  inset: 0 0 0 auto;
-  width: 48%;
+.about {
+  background:
+    linear-gradient(90deg, #00271e 18%, rgba(0, 39, 30, .88) 43%, rgba(0, 39, 30, .14)),
+    url("assets/inna-neural-room-v2-1672.webp") center / cover,
+    #00271e;
 }
 
-.about .about-media img { object-position: 50% 0%; }
+.about .about-media {
+  inset: 40px max(0px, calc((100vw - 1480px) / 2)) 0 auto;
+  width: min(48%, 760px);
+  height: calc(100% - 40px);
+}
+
+.about .about-media img { object-fit: cover; object-position: 50% 0%; }
 
 .about .about-media::after {
-  background:
-    linear-gradient(90deg, #00271e, rgba(0, 39, 30, .35) 12%, transparent 35%),
-    linear-gradient(0deg, rgba(0, 39, 30, .6), transparent 30%);
+  background: linear-gradient(0deg, #00271e, transparent 22%);
 }
 
-.final-cta .final-cta-portrait { border-radius: 24px 24px 0 0; }
+.final-cta .final-cta-portrait { border-radius: 0; }
 
 .final-cta .final-cta-portrait img {
   object-position: 50% 0%;
-  -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+@media (min-width: 681px) and (max-width: 1120px) {
+  .hero .hero-copy { width: 53%; }
 }
 
 @media (max-width: 920px) {
-  .about { padding-top: 48px; }
+  .about {
+    padding-top: 32px;
+    background-image:
+      linear-gradient(180deg, rgba(0, 39, 30, .12), #00271e calc(clamp(430px, 70vw, 570px) + 32px)),
+      url("assets/inna-neural-room-v2-960.webp");
+    background-position: center, 70% top;
+    background-size: auto, auto 620px;
+    background-repeat: no-repeat;
+  }
 
   .about .about-media {
     position: relative;
     inset: auto;
-    width: min(480px, calc(100% - 40px));
-    height: auto;
-    aspect-ratio: 4 / 5;
+    width: min(520px, 100%);
+    height: clamp(430px, 70vw, 570px);
     margin-inline: auto;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: 0;
   }
 
-  .about .about-media::after {
-    background: linear-gradient(0deg, #00271e, transparent 28%);
-  }
-
-  .about .about-layout { margin-top: 32px; }
+  .about .about-layout { margin-top: 24px; }
 }
 
 @media (max-width: 680px) {
-  .hero > .hero-media::after { display: none; }
+  .hero {
+    background-image:
+      linear-gradient(180deg, #002d22 45%, rgba(0, 45, 34, .12)),
+      url("assets/inna-neural-room-v2-960.webp");
+    background-position: center, 68% bottom;
+    background-size: auto, auto 660px;
+    background-repeat: no-repeat;
+  }
+
+  .hero::before { background: none; }
 
   .hero > .hero-media {
     inset: auto;
     width: 100%;
     height: clamp(450px, 126vw, 525px);
-    -webkit-mask-image: none;
-    mask-image: none;
   }
-
-  .hero > .hero-media > .hero-image { object-position: 50% 0%; }
 }
 
 @media (max-width: 390px) {
