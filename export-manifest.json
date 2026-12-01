@@ -1,6 +1,6 @@
 {
-  "fileCount": 157,
-  "totalBytes": 8246640,
+  "fileCount": 141,
+  "totalBytes": 6273289,
   "files": [
     {
       "name": ".gitattributes",
@@ -21,10 +21,6 @@
     {
       "name": "public/inna-volos/app.js",
       "bytes": 11868
-    },
-    {
-      "name": "public/inna-volos/assets/about-inna-neural-v1.webp",
-      "bytes": 156624
     },
     {
       "name": "public/inna-volos/assets/audience-adults-v1-1280.webp",
@@ -103,60 +99,28 @@
       "bytes": 18588
     },
     {
-      "name": "public/inna-volos/assets/hero-neural-desktop-v2-1280.webp",
-      "bytes": 97844
+      "name": "public/inna-volos/assets/inna-speaker-v1-128.webp",
+      "bytes": 4558
     },
     {
-      "name": "public/inna-volos/assets/hero-neural-desktop-v2-1672.webp",
-      "bytes": 138890
+      "name": "public/inna-volos/assets/inna-speaker-v1-256.webp",
+      "bytes": 12056
     },
     {
-      "name": "public/inna-volos/assets/hero-neural-desktop-v2-960.webp",
-      "bytes": 65724
+      "name": "public/inna-volos/assets/inna-speaker-v1-320.webp",
+      "bytes": 16976
     },
     {
-      "name": "public/inna-volos/assets/hero-neural-mobile-v2-480.webp",
-      "bytes": 57774
+      "name": "public/inna-volos/assets/inna-speaker-v1-480.webp",
+      "bytes": 31576
     },
     {
-      "name": "public/inna-volos/assets/hero-neural-mobile-v2-768.webp",
-      "bytes": 109402
+      "name": "public/inna-volos/assets/inna-speaker-v1-640.webp",
+      "bytes": 49958
     },
     {
-      "name": "public/inna-volos/assets/hero-neural-mobile-v2-941.webp",
-      "bytes": 141780
-    },
-    {
-      "name": "public/inna-volos/assets/inna-original-128.webp",
-      "bytes": 4820
-    },
-    {
-      "name": "public/inna-volos/assets/inna-original-256.webp",
-      "bytes": 13804
-    },
-    {
-      "name": "public/inna-volos/assets/inna-portrait-transparent-v3-320.webp",
-      "bytes": 23426
-    },
-    {
-      "name": "public/inna-volos/assets/inna-portrait-transparent-v3-640.webp",
-      "bytes": 62012
-    },
-    {
-      "name": "public/inna-volos/assets/inna-portrait-transparent-v3-960.webp",
-      "bytes": 117994
-    },
-    {
-      "name": "public/inna-volos/assets/problem-inna-editorial-v2-1024.webp",
-      "bytes": 94352
-    },
-    {
-      "name": "public/inna-volos/assets/problem-inna-editorial-v2-480.webp",
-      "bytes": 32924
-    },
-    {
-      "name": "public/inna-volos/assets/problem-inna-editorial-v2-768.webp",
-      "bytes": 64078
+      "name": "public/inna-volos/assets/inna-speaker-v1-853.webp",
+      "bytes": 72854
     },
     {
       "name": "public/inna-volos/assets/requests-neural-background-v1.webp",
@@ -228,15 +192,15 @@
     },
     {
       "name": "public/inna-volos/index.html",
-      "bytes": 45578
+      "bytes": 45740
     },
     {
       "name": "public/inna-volos/index.html.br",
-      "bytes": 8621
+      "bytes": 8504
     },
     {
       "name": "public/inna-volos/index.html.gz",
-      "bytes": 10445
+      "bytes": 10289
     },
     {
       "name": "public/inna-volos/performance-motion.js",
@@ -284,15 +248,15 @@
     },
     {
       "name": "public/inna-volos/site.min.css",
-      "bytes": 283417
+      "bytes": 285566
     },
     {
       "name": "public/inna-volos/site.min.css.br",
-      "bytes": 37467
+      "bytes": 37716
     },
     {
       "name": "public/inna-volos/site.min.css.gz",
-      "bytes": 48106
+      "bytes": 48503
     },
     {
       "name": "public/inna-volos/site.min.js",
@@ -307,6 +271,10 @@
       "bytes": 5769
     },
     {
+      "name": "public/inna-volos/speaker-photo-v1.css",
+      "bytes": 2492
+    },
+    {
       "name": "public/inna-volos/styles.css",
       "bytes": 207001
     },
@@ -316,15 +284,15 @@
     },
     {
       "name": "scripts/inna-build.mjs",
-      "bytes": 9750
+      "bytes": 9776
     },
     {
       "name": "scripts/inna-build.test.mjs",
-      "bytes": 4689
+      "bytes": 4748
     },
     {
       "name": "scripts/inna-delivery.test.mjs",
-      "bytes": 15087
+      "bytes": 18239
     },
     {
       "name": "scripts/performance-motion.test.mjs",
@@ -341,10 +309,6 @@
     {
       "name": "sites/inna-volos/app.js",
       "bytes": 11868
-    },
-    {
-      "name": "sites/inna-volos/assets/about-inna-neural-v1.webp",
-      "bytes": 156624
     },
     {
       "name": "sites/inna-volos/assets/audience-adults-v1-1280.webp",
@@ -423,60 +387,28 @@
       "bytes": 18588
     },
     {
-      "name": "sites/inna-volos/assets/hero-neural-desktop-v2-1280.webp",
-      "bytes": 97844
+      "name": "sites/inna-volos/assets/inna-speaker-v1-128.webp",
+      "bytes": 4558
     },
     {
-      "name": "sites/inna-volos/assets/hero-neural-desktop-v2-1672.webp",
-      "bytes": 138890
+      "name": "sites/inna-volos/assets/inna-speaker-v1-256.webp",
+      "bytes": 12056
     },
     {
-      "name": "sites/inna-volos/assets/hero-neural-desktop-v2-960.webp",
-      "bytes": 65724
+      "name": "sites/inna-volos/assets/inna-speaker-v1-320.webp",
+      "bytes": 16976
     },
     {
-      "name": "sites/inna-volos/assets/hero-neural-mobile-v2-480.webp",
-      "bytes": 57774
+      "name": "sites/inna-volos/assets/inna-speaker-v1-480.webp",
+      "bytes": 31576
     },
     {
-      "name": "sites/inna-volos/assets/hero-neural-mobile-v2-768.webp",
-      "bytes": 109402
+      "name": "sites/inna-volos/assets/inna-speaker-v1-640.webp",
+      "bytes": 49958
     },
     {
-      "name": "sites/inna-volos/assets/hero-neural-mobile-v2-941.webp",
-      "bytes": 141780
-    },
-    {
-      "name": "sites/inna-volos/assets/inna-original-128.webp",
-      "bytes": 4820
-    },
-    {
-      "name": "sites/inna-volos/assets/inna-original-256.webp",
-      "bytes": 13804
-    },
-    {
-      "name": "sites/inna-volos/assets/inna-portrait-transparent-v3-320.webp",
-      "bytes": 23426
-    },
-    {
-      "name": "sites/inna-volos/assets/inna-portrait-transparent-v3-640.webp",
-      "bytes": 62012
-    },
-    {
-      "name": "sites/inna-volos/assets/inna-portrait-transparent-v3-960.webp",
-      "bytes": 117994
-    },
-    {
-      "name": "sites/inna-volos/assets/problem-inna-editorial-v2-1024.webp",
-      "bytes": 94352
-    },
-    {
-      "name": "sites/inna-volos/assets/problem-inna-editorial-v2-480.webp",
-      "bytes": 32924
-    },
-    {
-      "name": "sites/inna-volos/assets/problem-inna-editorial-v2-768.webp",
-      "bytes": 64078
+      "name": "sites/inna-volos/assets/inna-speaker-v1-853.webp",
+      "bytes": 72854
     },
     {
       "name": "sites/inna-volos/assets/requests-neural-background-v1.webp",
@@ -548,15 +480,15 @@
     },
     {
       "name": "sites/inna-volos/index.html",
-      "bytes": 45578
+      "bytes": 45740
     },
     {
       "name": "sites/inna-volos/index.html.br",
-      "bytes": 8621
+      "bytes": 8504
     },
     {
       "name": "sites/inna-volos/index.html.gz",
-      "bytes": 10445
+      "bytes": 10289
     },
     {
       "name": "sites/inna-volos/performance-motion.js",
@@ -604,15 +536,15 @@
     },
     {
       "name": "sites/inna-volos/site.min.css",
-      "bytes": 283417
+      "bytes": 285566
     },
     {
       "name": "sites/inna-volos/site.min.css.br",
-      "bytes": 37467
+      "bytes": 37716
     },
     {
       "name": "sites/inna-volos/site.min.css.gz",
-      "bytes": 48106
+      "bytes": 48503
     },
     {
       "name": "sites/inna-volos/site.min.js",
@@ -625,6 +557,10 @@
     {
       "name": "sites/inna-volos/site.min.js.gz",
       "bytes": 5769
+    },
+    {
+      "name": "sites/inna-volos/speaker-photo-v1.css",
+      "bytes": 2492
     },
     {
       "name": "sites/inna-volos/styles.css",

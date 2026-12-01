@@ -19,6 +19,7 @@ export const CSS_INPUTS = Object.freeze([
   'premium-buttons.css',
   'performance.css',
   'problem-refresh-v2.css',
+  'speaker-photo-v1.css',
   'scroll-reveal.css',
 ]);
 export const JS_INPUTS = Object.freeze(['app.js', 'requests-motion.js', 'performance-motion.js', 'scroll-reveal.js']);

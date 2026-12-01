@@ -1,0 +1,102 @@
+/* The supplied studio photograph is used without retouch or generated pixels. */
+.hero {
+  background:
+    linear-gradient(90deg, rgba(0, 35, 27, .94), rgba(0, 35, 27, .72)),
+    url("assets/requests-neural-background-v1.webp") center / cover,
+    #002d22;
+}
+
+.hero > .hero-media {
+  inset: 104px 0 0 auto;
+  width: 50%;
+  height: calc(100% - 104px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%);
+  mask-image: linear-gradient(90deg, transparent, #000 18%);
+}
+
+.hero > .hero-media > .hero-image { object-position: 50% 0%; }
+
+.hero > .hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #002d22, transparent 36px);
+}
+
+#problem .problem-editorial .problem-editorial-photo { object-position: 50% 0%; }
+
+.problem-author-portrait { position: relative; overflow: hidden; }
+
+.problem-author-portrait img,
+.faq .faq-contact-avatar img {
+  position: absolute;
+  top: -24%;
+  left: -65%;
+  width: 230%;
+  height: auto;
+  max-width: none;
+  object-fit: initial;
+  object-position: initial;
+  transform: none;
+}
+
+.about .about-media {
+  inset: 0 0 0 auto;
+  width: 48%;
+}
+
+.about .about-media img { object-position: 50% 0%; }
+
+.about .about-media::after {
+  background:
+    linear-gradient(90deg, #00271e, rgba(0, 39, 30, .35) 12%, transparent 35%),
+    linear-gradient(0deg, rgba(0, 39, 30, .6), transparent 30%);
+}
+
+.final-cta .final-cta-portrait { border-radius: 24px 24px 0 0; }
+
+.final-cta .final-cta-portrait img {
+  object-position: 50% 0%;
+  -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 76%, transparent 100%);
+}
+
+@media (max-width: 920px) {
+  .about { padding-top: 48px; }
+
+  .about .about-media {
+    position: relative;
+    inset: auto;
+    width: min(480px, calc(100% - 40px));
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+
+  .about .about-media::after {
+    background: linear-gradient(0deg, #00271e, transparent 28%);
+  }
+
+  .about .about-layout { margin-top: 32px; }
+}
+
+@media (max-width: 680px) {
+  .hero > .hero-media::after { display: none; }
+
+  .hero > .hero-media {
+    inset: auto;
+    width: 100%;
+    height: clamp(450px, 126vw, 525px);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero > .hero-media > .hero-image { object-position: 50% 0%; }
+}
+
+@media (max-width: 390px) {
+  .hero > .hero-media { height: 480px; }
+}

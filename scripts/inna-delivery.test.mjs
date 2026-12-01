@@ -65,7 +65,9 @@ function cssResources() {
 
 test('all HTML images, srcsets, SVG images, bundles, fonts, and preloads exist locally', async () => {
   const references = htmlResources();
-  assert.ok(references.size > 30, 'Resource inspection must cover the responsive image candidates');
+  // Portrait slots reuse one responsive photo family rather than downloading
+  // separate generated portraits for every section.
+  assert.ok(references.size > 25, 'Resource inspection must cover the responsive image candidates');
   for (const path of references) {
     for (const root of [sourceRoot, servedRoot]) {
       assert.ok((await stat(new URL(path.replaceAll('\\', '/'), root))).isFile(), `Missing HTML resource: ${path}`);
@@ -102,7 +104,7 @@ test('only the hero is eager/high-priority; all other HTML images are lazy', () 
   assert.notEqual(hero.attributes.get('loading'), 'lazy');
   assert.equal(hero.attributes.get('fetchpriority'), 'high');
   assert.ok(srcsetUrls(hero.attributes.get('srcset')).length >= 3);
-  assert.equal(hero.attributes.get('sizes'), '100vw');
+  assert.equal(hero.attributes.get('sizes'), '(min-width: 681px) 50vw, 100vw');
   for (const image of images) {
     assert.ok(Number(image.attributes.get('width')) > 0, 'Every image needs an explicit intrinsic width');
     assert.ok(Number(image.attributes.get('height')) > 0, 'Every image needs an explicit intrinsic height');
@@ -118,6 +120,7 @@ test('responsive hero preloads match the picture candidates and do not double-fe
   const hero = tags.find((tag) => tag.name === 'img' && hasClass(tag, 'hero-image'));
   const mobileSource = tags.find(({ name, attributes }) => name === 'source' && attributes.get('media') === '(max-width: 680px)');
   assert.ok(mobileSource);
+  assert.equal(mobileSource.attributes.get('sizes'), '100vw');
   const preloads = tags.filter(({ name, attributes }) => name === 'link' && attributes.get('rel') === 'preload');
   const images = preloads.filter(({ attributes }) => attributes.get('as') === 'image');
   assert.equal(images.length, 2);
@@ -140,6 +143,57 @@ test('responsive hero preloads match the picture candidates and do not double-fe
     assert.equal(attributes.get('type'), 'font/woff2');
     assert.ok(attributes.has('crossorigin'));
     assert.ok(isLocalReference(attributes.get('href')));
+  }
+});
+
+test('the approved real speaker photo replaces every portrait slot and responsive hero source', async () => {
+  const speakerFile = /^assets\/inna-speaker-v1-(?:128|256|320|480|640|853)\.webp$/;
+  const speakerCandidate = /^assets\/inna-speaker-v1-(128|256|320|480|640|853)\.webp\s+\1w$/;
+  for (const root of [sourceRoot, servedRoot]) {
+    const document = await readFile(new URL('index.html', root), 'utf8');
+    const activeDocument = document.replace(/<!--[\s\S]*?-->/g, '');
+    const documentTags = startTags(activeDocument);
+    const imageByClass = (className) => {
+      const matches = documentTags.filter((tag) => tag.name === 'img' && hasClass(tag, className));
+      assert.equal(matches.length, 1, `Expected one portrait image: ${className}`);
+      return matches[0];
+    };
+    const imageInside = (className) => {
+      const wrapper = activeDocument.match(new RegExp(`<([a-z][\\w:-]*)\\b(?=[^>]*\\bclass="[^"]*\\b${className}\\b)[^>]*>([\\s\\S]*?)<\\/\\1>`, 'i'));
+      assert.ok(wrapper, `Missing portrait wrapper: ${className}`);
+      const images = startTags(wrapper[0]).filter(({ name }) => name === 'img');
+      assert.equal(images.length, 1, `Expected one image inside ${className}`);
+      return images[0];
+    };
+    const portraits = [
+      imageByClass('hero-image'),
+      imageByClass('problem-editorial-photo'),
+      imageInside('problem-author-portrait'),
+      imageInside('about-media'),
+      imageInside('faq-contact-avatar'),
+      imageInside('final-cta-portrait'),
+    ];
+    const mobile = documentTags.filter(({ name, attributes }) => name === 'source'
+      && attributes.get('media') === '(max-width: 680px)');
+    assert.equal(mobile.length, 1);
+
+    for (const { attributes } of [...portraits, ...mobile]) {
+      if (attributes.has('src')) assert.match(attributes.get('src'), speakerFile);
+      const candidates = (attributes.get('srcset') || '').split(',').map((candidate) => candidate.trim());
+      assert.ok(candidates.length >= 2, 'Each portrait needs responsive variants of the real photo');
+      for (const candidate of candidates) assert.match(candidate, speakerCandidate);
+      assert.equal(attributes.get('width'), '853');
+      assert.equal(attributes.get('height'), '1280');
+    }
+
+    const activeResources = documentTags.flatMap(({ attributes }) =>
+      ['src', 'srcset', 'href', 'imagesrcset'].map((name) => attributes.get(name) || '')).join('\n');
+    assert.doesNotMatch(activeResources,
+      /hero-neural-(?:desktop|mobile)-v2-|problem-inna-editorial-v2-|inna-original-|about-inna-neural-v1\.webp|inna-portrait-transparent-v3-/,
+      'No previous portrait may remain in an active image or preload');
+    for (const { attributes } of portraits) {
+      assert.doesNotMatch(attributes.get('alt') || '', /зеленому інтер’єрі|смарагдовому інтер’єрі|нейровізуальною композицією/);
+    }
   }
 });
 
