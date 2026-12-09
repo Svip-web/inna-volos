@@ -13,8 +13,8 @@
   inset: 124px max(0px, calc((100vw - 1480px) / 2)) 0 auto;
   width: min(48%, 760px);
   height: calc(100% - 124px);
-  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent);
-  mask-image: linear-gradient(180deg, #000 80%, transparent);
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .hero > .hero-media > .hero-image {
@@ -63,15 +63,15 @@
 .about .about-media img { object-fit: cover; object-position: 50% 0%; }
 
 .about .about-media::after {
-  background: linear-gradient(0deg, #00271e, transparent 22%);
+  display: none;
 }
 
 .final-cta .final-cta-portrait { border-radius: 0; }
 
 .final-cta .final-cta-portrait img {
   object-position: 50% 0%;
-  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 @media (min-width: 681px) and (max-width: 1120px) {

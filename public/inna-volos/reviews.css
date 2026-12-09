@@ -1,3 +1,58 @@
+/* Original client screenshots, fitted completely and linked at native resolution. */
+.reviews [data-review-screenshots] .review-screenshot-slide {
+  min-height: 0;
+  padding: 24px;
+  gap: 20px;
+  overflow: clip;
+}
+.reviews [data-review-screenshots] .review-screenshot-slide::after { display: none; }
+.reviews [data-review-screenshots] .review-label { min-height: 20px; }
+.reviews [data-review-screenshots] .review-screenshot-link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  color: #eac886;
+  text-decoration: none;
+}
+.reviews [data-review-screenshots] .review-screenshot-media {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: min(65svh, 720px);
+  padding: 12px;
+  border: 1px solid rgba(239, 189, 98, .18);
+  border-radius: 12px;
+  background: #f8f8f6;
+}
+.reviews [data-review-screenshots] .review-screenshot-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.reviews [data-review-screenshots] .review-screenshot-caption {
+  font: 600 14px/1.5 var(--iv-body);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.reviews [data-review-screenshots] .review-screenshot-link:hover .review-screenshot-caption { color: #fff0c4; }
+.reviews [data-review-screenshots] .review-screenshot-link:focus-visible {
+  outline: 2px solid #efbd62;
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+@media (max-width: 680px) {
+  .reviews [data-review-screenshots] .review-screenshot-slide { padding: 20px; border-radius: 20px; gap: 16px; }
+  .reviews [data-review-screenshots] .review-label { font-size: 12px; }
+  .reviews [data-review-screenshots] .review-screenshot-media { height: auto; aspect-ratio: .75; padding: 8px; }
+}
+
 /* Reviews: full-width slider placed directly below the heading. */
 .reviews {
   padding: clamp(92px, 8vw, 122px) 0;

@@ -20,9 +20,14 @@ export const CSS_INPUTS = Object.freeze([
   'performance.css',
   'problem-refresh-v2.css',
   'speaker-photo-v1.css',
+  'library-v1.css',
+  'responsive-refinement-v1.css',
+  'mobile-nav-v1.css',
   'scroll-reveal.css',
 ]);
 export const JS_INPUTS = Object.freeze(['app.js', 'requests-motion.js', 'performance-motion.js', 'scroll-reveal.js']);
+export const HTML_INPUTS = Object.freeze(['index.html', 'protocols.html']);
+export const PAGE_ASSETS = Object.freeze(['protocols.css', 'protocols.js']);
 
 const workspace = fileURLToPath(new URL('../', import.meta.url));
 const sourceDirectory = resolve(workspace, 'sites/inna-volos');
@@ -132,11 +137,11 @@ function compress(buffer) {
   };
 }
 
-// Mechanical cache-version refresh only. The caller must first opt into the
-// bundles in HTML; individual source stylesheet/script tags are never replaced.
+// Mechanical cache-version refresh only for registered shared bundles and
+// catalog assets; unrelated stylesheet/script tags are never replaced.
 export function refreshBundleHashes(html, hashes) {
   return html.replace(
-    /(<(?:link|script)\b[^>]*?\b(?:href|src)\s*=\s*)(["'])(site\.min\.(?:css|js))([?#][^"']*)?\2/gi,
+    /(<(?:link|script)\b[^>]*?\b(?:href|src)\s*=\s*)(["'])(site\.min\.(?:css|js)|protocols\.(?:css|js))([?#][^"']*)?\2/gi,
     (match, prefix, quote, name, suffix = '') => {
       const hash = hashes[name.toLowerCase()];
       if (!hash) throw new Error(`Missing content hash for ${name}`);
@@ -207,42 +212,55 @@ export async function buildBundles({ check = false } = {}) {
   }
 
   const hashes = Object.fromEntries(report.bundles.map(({ name, hash }) => [name, hash]));
-  const pages = await Promise.all([sourceDirectory, outputDirectory].map(async (directory) => {
-    const target = resolve(directory, 'index.html');
-    const current = await readFile(target, 'utf8');
-    const updated = refreshBundleHashes(current, hashes);
-    if (check && current !== updated) {
-      throw new Error(`${target} has stale bundle link hashes; run node scripts/inna-build.mjs`);
+  report.pageAssets = [];
+  for (const name of PAGE_ASSETS) {
+    const bytes = await readFile(resolve(sourceDirectory, name));
+    if (!(await readFile(resolve(outputDirectory, name))).equals(bytes)) {
+      throw new Error(`Source and served ${name} differ`);
     }
-    return { target, current, updated, directory };
-  }));
-  if (pages[0].updated !== pages[1].updated) {
-    throw new Error('Source and served index.html differ; mirror the intended HTML changes before building');
-  }
-
-  // HTML is compressed after its content-hash references have been refreshed.
-  const htmlOutputs = compress(Buffer.from(pages[0].updated));
-  for (const { target, current, updated, directory } of pages) {
-    if (!check && current !== updated) await writeFile(target, updated);
-    for (const [extension, bytes] of [['gz', htmlOutputs.gzip], ['br', htmlOutputs.brotli]]) {
-      const sidecar = resolve(directory, `index.html.${extension}`);
-      if (check) {
-        if (!(await readFile(sidecar)).equals(bytes)) {
-          throw new Error(`${sidecar} is stale; run node scripts/inna-build.mjs`);
+    if (name.endsWith('.js')) new Script(bytes.toString(), { filename: name });
+    const outputs = compress(bytes);
+    hashes[name] = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+    for (const directory of [sourceDirectory, outputDirectory]) {
+      for (const [extension, content] of [['gz', outputs.gzip], ['br', outputs.brotli]]) {
+        const sidecar = resolve(directory, `${name}.${extension}`);
+        if (check) {
+          if (!(await readFile(sidecar)).equals(content)) throw new Error(`${sidecar} is stale; run node scripts/inna-build.mjs`);
+        } else {
+          await writeFile(sidecar, content);
         }
-      } else {
-        await writeFile(sidecar, bytes);
       }
     }
+    report.pageAssets.push({ name, hash: hashes[name], bytes: bytes.length, gzipBytes: outputs.gzip.length, brotliBytes: outputs.brotli.length });
   }
-  report.html = {
-    name: 'index.html',
-    hash: createHash('sha256').update(htmlOutputs.plain).digest('hex').slice(0, 16),
-    bytes: htmlOutputs.plain.length,
-    gzipBytes: htmlOutputs.gzip.length,
-    brotliBytes: htmlOutputs.brotli.length,
-    updatedPages: pages.filter(({ current, updated }) => current !== updated).length,
-  };
+
+  report.pages = [];
+  for (const name of HTML_INPUTS) {
+    const pages = await Promise.all([sourceDirectory, outputDirectory].map(async (directory) => {
+      const target = resolve(directory, name);
+      const current = await readFile(target, 'utf8');
+      const updated = refreshBundleHashes(current, hashes);
+      if (check && current !== updated) throw new Error(`${target} has stale bundle link hashes; run node scripts/inna-build.mjs`);
+      return { target, current, updated, directory };
+    }));
+    if (pages[0].updated !== pages[1].updated) throw new Error(`Source and served ${name} differ; mirror the intended HTML changes before building`);
+    // HTML is compressed only after all content-hash references are current.
+    const outputs = compress(Buffer.from(pages[0].updated));
+    for (const { target, current, updated, directory } of pages) {
+      if (!check && current !== updated) await writeFile(target, updated);
+      for (const [extension, bytes] of [['gz', outputs.gzip], ['br', outputs.brotli]]) {
+        const sidecar = resolve(directory, `${name}.${extension}`);
+        if (check) {
+          if (!(await readFile(sidecar)).equals(bytes)) throw new Error(`${sidecar} is stale; run node scripts/inna-build.mjs`);
+        } else {
+          await writeFile(sidecar, bytes);
+        }
+      }
+    }
+    report.pages.push({ name, hash: createHash('sha256').update(outputs.plain).digest('hex').slice(0, 16), bytes: outputs.plain.length, gzipBytes: outputs.gzip.length, brotliBytes: outputs.brotli.length, updatedPages: pages.filter(({ current, updated }) => current !== updated).length });
+  }
+  // Retain the existing single-page report field for consumers.
+  report.html = report.pages.find(({ name }) => name === 'index.html');
   return report;
 }
 

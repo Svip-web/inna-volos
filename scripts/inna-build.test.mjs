@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { brotliDecompressSync, gunzipSync } from 'node:zlib';
-import { compactCss, refreshBundleHashes, buildBundles, CSS_INPUTS, JS_INPUTS } from './inna-build.mjs';
+import { compactCss, refreshBundleHashes, buildBundles, CSS_INPUTS, JS_INPUTS, HTML_INPUTS, PAGE_ASSETS } from './inna-build.mjs';
 
 test('CSS formatting does not change calc, descendant selectors, or custom properties', () => {
   const original = '\n .card :hover {\n  width: calc(100% - 20px);\n  --gradient: linear-gradient(90deg, #fff 0%, #000 100%);\n}\n';
@@ -54,14 +54,17 @@ test('non-bundled HTML is not modified and missing bundle hashes fail', () => {
 });
 
 test('generated bundles and compression sidecars are mirrored and reversible', async () => {
-  assert.equal(CSS_INPUTS.length, 13);
+  assert.equal(CSS_INPUTS.length, 16);
   assert.equal(CSS_INPUTS[0], 'fonts.css');
   assert.equal(CSS_INPUTS.at(-1), 'scroll-reveal.css');
-  assert.equal(CSS_INPUTS.at(-2), 'speaker-photo-v1.css');
-  assert.equal(CSS_INPUTS.at(-3), 'problem-refresh-v2.css');
+  assert.equal(CSS_INPUTS.at(-2), 'mobile-nav-v1.css');
+  assert.equal(CSS_INPUTS.at(-3), 'responsive-refinement-v1.css');
+  assert.equal(CSS_INPUTS.at(-4), 'library-v1.css');
+  assert.equal(CSS_INPUTS.at(-5), 'speaker-photo-v1.css');
+  assert.equal(CSS_INPUTS.at(-6), 'problem-refresh-v2.css');
   assert.equal(JS_INPUTS.length, 4);
   assert.equal(JS_INPUTS.at(-1), 'scroll-reveal.js');
-  for (const name of ['site.min.css', 'site.min.js']) {
+  for (const name of ['site.min.css', 'site.min.js', ...PAGE_ASSETS]) {
     const source = new URL(`../sites/inna-volos/${name}`, import.meta.url);
     const output = new URL(`../public/inna-volos/${name}`, import.meta.url);
     const plain = await readFile(source);
@@ -77,11 +80,15 @@ test('HTML hash references and compressed sidecars are current', async () => {
   const report = await buildBundles({ check: true });
   assert.equal(report.checked, true);
   assert.equal(report.html.updatedPages, 0);
+  assert.deepEqual(report.pages.map(({ name }) => name), HTML_INPUTS);
+  assert.equal(report.pages.reduce((sum, page) => sum + page.updatedPages, 0), 0);
   for (const directory of ['sites', 'public']) {
-    const html = await readFile(new URL(`../${directory}/inna-volos/index.html`, import.meta.url));
-    for (const [extension, decompress] of [['gz', gunzipSync], ['br', brotliDecompressSync]]) {
-      const compressed = await readFile(new URL(`../${directory}/inna-volos/index.html.${extension}`, import.meta.url));
-      assert.deepEqual(decompress(compressed), html);
+    for (const name of HTML_INPUTS) {
+      const html = await readFile(new URL(`../${directory}/inna-volos/${name}`, import.meta.url));
+      for (const [extension, decompress] of [['gz', gunzipSync], ['br', brotliDecompressSync]]) {
+        const compressed = await readFile(new URL(`../${directory}/inna-volos/${name}.${extension}`, import.meta.url));
+        assert.deepEqual(decompress(compressed), html);
+      }
     }
   }
 });

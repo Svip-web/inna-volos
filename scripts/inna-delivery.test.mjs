@@ -197,45 +197,49 @@ test('the approved real speaker photo replaces every portrait slot and responsiv
   }
 });
 
-test('upcoming services contain only the two approved directions after the existing service grid', async () => {
+test('the development library replaces upcoming directions after the four main services', async () => {
+  for (const root of [sourceRoot, servedRoot]) {
+    const document = await readFile(new URL('index.html', root), 'utf8');
+    const libraries = [...document.matchAll(/<section\b(?=[^>]*\bid="library")[^>]*>[\s\S]*?<\/section>/g)];
+    assert.equal(libraries.length, 1);
+    const [library] = libraries;
+    assert.doesNotMatch(document, /id="upcoming"|>Незабаром<|>У розробці</);
+    const servicesStart = document.search(/<section\b[^>]*\bid="services"[^>]*>/);
+    const processStart = document.search(/<section\b[^>]*\bid="process"[^>]*>/);
+    assert.ok(servicesStart < library.index && library.index + library[0].length < processStart);
+    const precedingTags = startTags(document.slice(servicesStart, library.index));
+    assert.equal(precedingTags.filter((tag) => tag.name === 'article' && hasClass(tag, 'service-card')).length, 4);
+    const sectionTags = startTags(library[0]);
+    assert.equal(sectionTags.filter((tag) => tag.name === 'article' && hasClass(tag, 'library-product')).length, 4);
+    assert.match(library[0], /<h3\b[^>]*id="library-title"[^>]*>Бібліотека розвитку<\/h3>/);
+    assert.match(library[0], /Знання, практики та інструменти для самостійної роботи\./);
+    assert.deepEqual([...library[0].matchAll(/<h4\b[^>]*>([^<]*)<\/h4>/g)].map(([, title]) => title), [
+      'ПРОЕКТ 123. Нова Версія Себе', 'Біохакінг мозку',
+      'МОЗОК з точки зору нейропсихології', 'Секретна інструкція для мозку',
+    ]);
+    const actions = sectionTags.filter((tag) => tag.name === 'a' && hasClass(tag, 'library-product-action'));
+    assert.equal(actions.length, 4);
+    assert.ok(actions.every(({ attributes }) => attributes.get('href') === 'https://t.me/innayvolos'
+      && attributes.get('target') === '_blank' && attributes.get('rel').includes('noreferrer')));
+    assert.doesNotMatch(library[0], /disabled|aria-disabled|Купити|Оплатити/);
+  }
+});
+
+test('session catalog and personal consultation contacts match the December corrections', async () => {
   for (const root of [sourceRoot, servedRoot]) {
     const document = await readFile(new URL('index.html', root), 'utf8');
     const documentTags = startTags(document);
-    const upcomingTags = documentTags.filter(({ attributes }) => attributes.get('id') === 'upcoming');
-    assert.equal(upcomingTags.length, 1, 'Each HTML mirror must contain exactly one upcoming subsection');
-    assert.ok(hasClass(upcomingTags[0], 'services-upcoming'));
-    assert.equal(upcomingTags[0].attributes.get('aria-labelledby'), 'upcoming-title');
-
-    const upcomingSections = [...document.matchAll(/<section\b(?=[^>]*\bid="upcoming")[^>]*>[\s\S]*?<\/section>/g)];
-    assert.equal(upcomingSections.length, 1);
-    const [upcoming] = upcomingSections;
-    const servicesStart = document.search(/<section\b[^>]*\bid="services"[^>]*>/);
-    const processStart = document.search(/<section\b[^>]*\bid="process"[^>]*>/);
-    assert.ok(servicesStart >= 0 && servicesStart < upcoming.index, 'Upcoming directions must follow the services heading');
-    assert.ok(upcoming.index + upcoming[0].length < processStart, 'Upcoming directions must appear before the process section');
-
-    const precedingServices = document.slice(servicesStart, upcoming.index);
-    const precedingTags = startTags(precedingServices);
-    assert.equal(precedingTags.filter((tag) => hasClass(tag, 'service-grid')).length, 1);
-    assert.equal(precedingTags.filter((tag) => tag.name === 'article' && hasClass(tag, 'service-card')).length, 4);
-    assert.equal([...precedingServices.matchAll(/<\/article>/g)].length, 4, 'All four main service cards must finish before upcoming directions');
-    assert.match(precedingServices, /<\/div>\s*$/, 'The main service grid must close before the upcoming subsection');
-
-    const sectionTags = startTags(upcoming[0]);
-    const cards = sectionTags.filter(({ name }) => name === 'article');
-    assert.equal(cards.length, 2);
-    assert.ok(cards.every((tag) => hasClass(tag, 'upcoming-card')));
-    assert.deepEqual(
-      [...upcoming[0].matchAll(/<h4\b[^>]*>([^<]*)<\/h4>/g)].map(([, name]) => name.trim()),
-      ['Проведення регресу', 'Самопрограмування'],
-    );
-    assert.match(upcoming[0], /<h3\b[^>]*\bid="upcoming-title"[^>]*>Незабаром<\/h3>/);
-    assert.match(upcoming[0], /<p\b[^>]*>У розробці<\/p>/);
-    assert.match(upcoming[0], /Нові напрями готуються\. Деталі та дати оголосимо окремо\./);
-    assert.ok(sectionTags.every(({ name, attributes }) =>
-      !['a', 'img', 'image', 'picture', 'script'].includes(name)
-      && !attributes.has('href') && !attributes.has('xlink:href')),
-    'Upcoming directions must not add links, images, or scripts');
+    const telegramLinks = documentTags.filter(({ name, attributes }) => name === 'a' && (attributes.get('href') || '').startsWith('https://t.me/'));
+    assert.ok(telegramLinks.length >= 8);
+    assert.ok(telegramLinks.every(({ attributes }) => attributes.get('href') === 'https://t.me/innayvolos'));
+    const neuroprocess = [...document.matchAll(/<article\b[\s\S]*?<\/article>/g)]
+      .map(([article]) => article).find((article) => article.includes('<h3>Сесії з нейропроцесів</h3>'));
+    assert.ok(neuroprocess);
+    assert.match(neuroprocess, /href="protocols\.html"/);
+    assert.match(neuroprocess, /Переглянути 120 тем/);
+    assert.match(document, /<h3>Формуємо індивідуальну методику роботи<\/h3>/);
+    assert.doesNotMatch(document, /Формуємо індивідуальний протокол/);
+    assert.match(document, /Нейропроцеси — це робота над заміною старих неефективних реакцій, на ті, що ведуть до результату\./);
   }
 });
 
@@ -290,9 +294,6 @@ test('approved PDF copy is preserved in the hero and problem sections of both HT
       'Прагну фінансового зростання, але відчуваю внутрішні обмеження',
       'Відчуваю, що маю потенціал, але не знаю, як його реалізувати',
     ]);
-    const upcoming = document.match(/<section\b(?=[^>]*\bid="upcoming")[^>]*>[\s\S]*?<\/section>/);
-    assert.ok(upcoming, 'The previously approved upcoming directions must remain present');
-    assert.deepEqual(texts(upcoming[0], 'h4', () => true), ['Проведення регресу', 'Самопрограмування']);
   }
 });
 

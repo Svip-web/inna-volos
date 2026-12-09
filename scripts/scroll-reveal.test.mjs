@@ -241,8 +241,8 @@ test('observer is released after the last pending block enters and no scroll loo
 
 test('late CSS preserves hover transforms, reduced motion, focus and print fallbacks', () => {
   assert.ok(css.includes('html.js.motion-ready.scroll-reveal-ready [data-scroll-reveal]'));
-  assert.match(css, /650ms/);
-  assert.match(css, /translate: 0 24px/);
+  assert.match(css, /820ms/);
+  assert.match(css, /translate: 0 34px/);
   assert.match(css, /:focus-within/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /@media print/);

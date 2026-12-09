@@ -1,0 +1,98 @@
+/* A fluid page grid: use the screen while preserving comfortable text measures. */
+:root { --iv-page-gutter: clamp(24px, 3.2vw, 72px); }
+
+.container:not(.problem-frame),
+body > .site-header .header-inner,
+.hero .hero-inner,
+.protocol-page .protocol-wrap {
+  width: calc(100% - var(--iv-page-gutter) * 2);
+  max-width: none;
+  margin-inline: auto;
+}
+
+.problem .problem-frame { width: 100%; max-width: none; }
+#problem .problem-editorial { width: calc(100% - var(--iv-page-gutter) * 2); max-width: none; }
+.problem .problem-patterns,
+.problem .problem-footer { padding-inline: var(--iv-page-gutter); }
+
+/* The final callout used to extend beyond a capped container; it now fits the grid. */
+.final-cta .final-cta-copy { width: 100%; min-width: 0; }
+.final-cta .final-cta-copy h2 { max-width: 100%; }
+.library-product-description,
+.service-summary,
+.request-panel li { text-wrap: pretty; }
+
+@media (min-width: 1121px) {
+  .hero .hero-copy { width: 48%; max-width: 960px; }
+  .hero h1 { max-width: 100%; }
+  .hero .hero-formats { max-width: 66ch; }
+  .hero .hero-emphasis { max-width: 60ch; }
+  .hero .hero-kicker-ref { max-width: 62ch; }
+  .hero > .hero-media { right: var(--iv-page-gutter); width: min(46%, 880px); }
+
+  #problem .problem-editorial .problem-story h2 { max-width: 820px; }
+  #problem .problem-editorial .problem-lead,
+  #problem .problem-editorial .problem-detail { max-width: 68ch; }
+  #problem .problem-editorial .problem-visual { max-width: clamp(480px, 28vw, 640px); }
+
+  .answers .answers-intro { max-width: 780px; }
+  .answers .answers-intro h2 { max-width: 760px; }
+  .answers .answers-intro > p:not(.eyebrow) { max-width: 65ch; }
+  .answers .answer-values-head { max-width: min(48%, 470px); }
+
+  .process .process-heading,
+  .process .process-heading h2 { max-width: 650px; }
+  .process .process-heading > .process-intro { max-width: 52ch; }
+  .process .process-steps p { max-width: 68ch; }
+
+  .about .about-content { width: 48%; max-width: 880px; }
+  .about .about-content h2 { max-width: 780px; }
+  .about .about-content > p:not(.eyebrow),
+  .about .about-proof,
+  .about .about-quote { max-width: 72ch; }
+  .about .about-media { right: var(--iv-page-gutter); width: min(46%, 840px); }
+
+  .faq .faq-contact { max-width: 470px; }
+  .faq .faq-list p { max-width: 76ch; }
+  .final-cta .final-cta-actions > p { max-width: 65ch; }
+}
+
+/* Very wide displays get useful extra columns rather than stretched cards. */
+@media (min-width: 2200px) {
+  .services .service-grid,
+  .development-library .library-grid,
+  .requests .request-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .services .service-grid > .service-card .service-body { padding-inline: 30px; }
+  .services .service-card h3 { font-size: 34px; }
+  .requests .request-panel,
+  .requests .request-panel:nth-child(n) { padding: 30px; }
+  .requests .request-panel h3,
+  .requests .request-panel:nth-child(n) h3 { font-size: 30px; }
+  .protocol-page .topic-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  :root { --iv-page-gutter: 20px; }
+}
+@media (max-width: 390px) {
+  :root { --iv-page-gutter: 16px; }
+}
+
+/* Hover motion uses compositor transforms; touch and reduced-motion stay still. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .services .service-grid > .service-card,
+  .development-library .library-product,
+  .audience .audience-cards > article,
+  .requests .request-panel {
+    transition: transform 420ms cubic-bezier(.2, .65, .3, 1), border-color 280ms ease;
+  }
+  .services .service-grid > .service-card:hover,
+  .development-library .library-product:hover,
+  .audience .audience-cards > article:hover,
+  .requests .request-panel:hover {
+    transform: translateY(-6px);
+    border-color: rgba(239, 189, 98, .65);
+  }
+  .development-library .library-cover-illustration { transition: transform 650ms cubic-bezier(.2, .65, .3, 1); }
+  .development-library .library-product:hover .library-cover-illustration { transform: scale(1.06); }
+}

@@ -76,7 +76,7 @@
         alreadyVisible: element.getBoundingClientRect().top < viewportHeight
           || element.contains(document.activeElement),
       }));
-      const groups = '.service-grid, .request-grid, .audience-cards, .process-steps, .problem-groups, .faq-list';
+      const groups = '.service-grid, .library-grid, .request-grid, .audience-cards, .process-steps, .problem-groups, .faq-list';
       for (const { element, alreadyVisible } of snapshots) {
         if (alreadyVisible) {
           finish(element);
