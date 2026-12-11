@@ -12,8 +12,32 @@ body > .site-header .header-inner,
 
 .problem .problem-frame { width: 100%; max-width: none; }
 #problem .problem-editorial { width: calc(100% - var(--iv-page-gutter) * 2); max-width: none; }
-.problem .problem-patterns,
-.problem .problem-footer { padding-inline: var(--iv-page-gutter); }
+#problem .problem-patterns,
+#problem .problem-footer {
+  width: calc(100% - var(--iv-page-gutter) * 2);
+  max-width: none;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+#problem .problem-patterns .problem-callout { max-width: 52ch; }
+
+/* Keep the original 3:2 photographs tall enough as the cards grow wider. */
+.audience .audience-photo {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  object-position: center top;
+  align-self: start;
+}
+.audience .audience-cards article:hover .audience-photo { transform: none; }
+@media (min-width: 681px) {
+  .audience .audience-cards { grid-template-rows: auto auto auto auto; }
+}
+@media (max-width: 680px) {
+  .audience .audience-cards article,
+  .audience .audience-cards article:nth-child(n) { grid-template-rows: auto auto; }
+}
 
 /* The final callout used to extend beyond a capped container; it now fits the grid. */
 .final-cta .final-cta-copy { width: 100%; min-width: 0; }

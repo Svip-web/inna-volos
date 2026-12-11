@@ -189,3 +189,41 @@
     font-size: 14px;
   }
 }
+/* Give forward navigation a clear, high-contrast primary treatment. */
+.reviews .review-arrow[data-review-next] {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  color: #07382b;
+  border: 1px solid #b7802e;
+  background: linear-gradient(135deg, #f7dc9d, #d9a344);
+  box-shadow: inset 0 1px 0 rgba(255, 249, 223, .85), 0 4px 14px rgba(135, 83, 22, .17);
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.reviews .review-arrow[data-review-next] svg {
+  width: 25px;
+  height: 25px;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.reviews .review-arrow[data-review-next]:hover {
+  color: #07382b;
+  border-color: #9b651f;
+  background: linear-gradient(135deg, #ffe7b3, #e5b452);
+  box-shadow: inset 0 1px 0 rgba(255, 249, 223, .9), 0 6px 18px rgba(135, 83, 22, .22);
+}
+.reviews .review-arrow[data-review-next]:focus-visible {
+  outline: 2px solid #07382b;
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .reviews .review-arrow[data-review-next]:hover { transform: translateY(-2px); }
+  .reviews .review-arrow[data-review-next]:active { transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .reviews .review-arrow[data-review-next] { width: 54px; height: 54px; }
+  .reviews .review-arrow[data-review-next] svg { width: 23px; height: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews .review-arrow[data-review-next] { transition: none; }
+}
