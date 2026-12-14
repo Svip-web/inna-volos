@@ -103,7 +103,8 @@ test('all 120 unique topics are static, grouped, and linked to the approved pers
   assert.equal(records[48].title, 'Реактивність vs авторство');
   assert.equal(records[64].title, 'Конфлікт із середовищем');
   assert.match(html, /<noscript>[\s\S]*напишіть Інні[\s\S]*<\/noscript>/);
-  assert.match(html, /https:\/\/t\.me\/innayvolos/);
+  assert.match(html, /https:\/\/www\.instagram\.com\/innayvolos/);
+  assert.doesNotMatch(html, /https:\/\/t\.me\/|Telegram/i);
   assert.doesNotMatch(html, /neuroprocess_inna|class="[^\"]*\breveal\b/);
 });
 

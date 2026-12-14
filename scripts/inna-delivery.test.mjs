@@ -219,7 +219,7 @@ test('the development library replaces upcoming directions after the four main s
     ]);
     const actions = sectionTags.filter((tag) => tag.name === 'a' && hasClass(tag, 'library-product-action'));
     assert.equal(actions.length, 4);
-    assert.ok(actions.every(({ attributes }) => attributes.get('href') === 'https://t.me/innayvolos'
+    assert.ok(actions.every(({ attributes }) => attributes.get('href') === 'https://www.instagram.com/innayvolos'
       && attributes.get('target') === '_blank' && attributes.get('rel').includes('noreferrer')));
     assert.doesNotMatch(library[0], /disabled|aria-disabled|Купити|Оплатити/);
   }
@@ -229,9 +229,10 @@ test('session catalog and personal consultation contacts match the December corr
   for (const root of [sourceRoot, servedRoot]) {
     const document = await readFile(new URL('index.html', root), 'utf8');
     const documentTags = startTags(document);
-    const telegramLinks = documentTags.filter(({ name, attributes }) => name === 'a' && (attributes.get('href') || '').startsWith('https://t.me/'));
-    assert.ok(telegramLinks.length >= 8);
-    assert.ok(telegramLinks.every(({ attributes }) => attributes.get('href') === 'https://t.me/innayvolos'));
+    const instagramLinks = documentTags.filter(({ name, attributes }) => name === 'a' && (attributes.get('href') || '').startsWith('https://www.instagram.com/'));
+    assert.ok(instagramLinks.length >= 8);
+    assert.ok(instagramLinks.every(({ attributes }) => attributes.get('href') === 'https://www.instagram.com/innayvolos'));
+    assert.doesNotMatch(document, /https:\/\/t\.me\/|Telegram/i);
     const neuroprocess = [...document.matchAll(/<article\b[\s\S]*?<\/article>/g)]
       .map(([article]) => article).find((article) => article.includes('<h3>Сесії з нейропроцесів</h3>'));
     assert.ok(neuroprocess);

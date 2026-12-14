@@ -1,6 +1,6 @@
 {
   "fileCount": 178,
-  "totalBytes": 8399107,
+  "totalBytes": 8399713,
   "files": [
     {
       "name": ".gitattributes",
@@ -216,15 +216,15 @@
     },
     {
       "name": "public/inna-volos/index.html",
-      "bytes": 59684
+      "bytes": 59856
     },
     {
       "name": "public/inna-volos/index.html.br",
-      "bytes": 11232
+      "bytes": 11234
     },
     {
       "name": "public/inna-volos/index.html.gz",
-      "bytes": 13722
+      "bytes": 13710
     },
     {
       "name": "public/inna-volos/library-v1.css",
@@ -268,15 +268,15 @@
     },
     {
       "name": "public/inna-volos/protocols.html",
-      "bytes": 71924
+      "bytes": 71963
     },
     {
       "name": "public/inna-volos/protocols.html.br",
-      "bytes": 5892
+      "bytes": 5878
     },
     {
       "name": "public/inna-volos/protocols.html.gz",
-      "bytes": 8157
+      "bytes": 8182
     },
     {
       "name": "public/inna-volos/protocols.js",
@@ -364,11 +364,11 @@
     },
     {
       "name": "scripts/inna-delivery.test.mjs",
-      "bytes": 18580
+      "bytes": 18688
     },
     {
       "name": "scripts/inna-protocols.test.mjs",
-      "bytes": 10048
+      "bytes": 10122
     },
     {
       "name": "scripts/performance-motion.test.mjs",
@@ -580,15 +580,15 @@
     },
     {
       "name": "sites/inna-volos/index.html",
-      "bytes": 59684
+      "bytes": 59856
     },
     {
       "name": "sites/inna-volos/index.html.br",
-      "bytes": 11232
+      "bytes": 11234
     },
     {
       "name": "sites/inna-volos/index.html.gz",
-      "bytes": 13722
+      "bytes": 13710
     },
     {
       "name": "sites/inna-volos/library-v1.css",
@@ -632,15 +632,15 @@
     },
     {
       "name": "sites/inna-volos/protocols.html",
-      "bytes": 71924
+      "bytes": 71963
     },
     {
       "name": "sites/inna-volos/protocols.html.br",
-      "bytes": 5892
+      "bytes": 5878
     },
     {
       "name": "sites/inna-volos/protocols.html.gz",
-      "bytes": 8157
+      "bytes": 8182
     },
     {
       "name": "sites/inna-volos/protocols.js",
