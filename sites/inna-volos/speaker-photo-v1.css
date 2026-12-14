@@ -71,8 +71,10 @@
   height: auto;
   margin-inline: auto;
   align-self: center;
-  overflow: visible;
-  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid rgba(239, 189, 98, .4);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(31, 79, 60, .65), rgba(3, 44, 33, .3));
 }
 
 .final-cta .final-cta-portrait img {
@@ -85,8 +87,11 @@
 
 .final-cta .final-cta-portrait figcaption {
   position: static;
-  margin: 20px 0 24px;
-  padding-left: 18px;
+  margin: 0;
+  padding: 22px 24px 24px;
+  border-top: 1px solid rgba(239, 189, 98, .32);
+  border-left: 0;
+  background: #07382b;
 }
 
 @media (min-width: 681px) and (max-width: 1120px) {
