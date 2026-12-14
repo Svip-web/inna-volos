@@ -1,6 +1,6 @@
 {
   "fileCount": 178,
-  "totalBytes": 8399713,
+  "totalBytes": 8400873,
   "files": [
     {
       "name": ".gitattributes",
@@ -220,11 +220,11 @@
     },
     {
       "name": "public/inna-volos/index.html.br",
-      "bytes": 11234
+      "bytes": 11228
     },
     {
       "name": "public/inna-volos/index.html.gz",
-      "bytes": 13710
+      "bytes": 13712
     },
     {
       "name": "public/inna-volos/library-v1.css",
@@ -272,7 +272,7 @@
     },
     {
       "name": "public/inna-volos/protocols.html.br",
-      "bytes": 5878
+      "bytes": 5888
     },
     {
       "name": "public/inna-volos/protocols.html.gz",
@@ -320,15 +320,15 @@
     },
     {
       "name": "public/inna-volos/site.min.css",
-      "bytes": 302228
+      "bytes": 302454
     },
     {
       "name": "public/inna-volos/site.min.css.br",
-      "bytes": 39967
+      "bytes": 40016
     },
     {
       "name": "public/inna-volos/site.min.css.gz",
-      "bytes": 51564
+      "bytes": 51601
     },
     {
       "name": "public/inna-volos/site.min.js",
@@ -344,7 +344,7 @@
     },
     {
       "name": "public/inna-volos/speaker-photo-v1.css",
-      "bytes": 3065
+      "bytes": 3327
     },
     {
       "name": "public/inna-volos/styles.css",
@@ -584,11 +584,11 @@
     },
     {
       "name": "sites/inna-volos/index.html.br",
-      "bytes": 11234
+      "bytes": 11228
     },
     {
       "name": "sites/inna-volos/index.html.gz",
-      "bytes": 13710
+      "bytes": 13712
     },
     {
       "name": "sites/inna-volos/library-v1.css",
@@ -636,7 +636,7 @@
     },
     {
       "name": "sites/inna-volos/protocols.html.br",
-      "bytes": 5878
+      "bytes": 5888
     },
     {
       "name": "sites/inna-volos/protocols.html.gz",
@@ -684,15 +684,15 @@
     },
     {
       "name": "sites/inna-volos/site.min.css",
-      "bytes": 302228
+      "bytes": 302454
     },
     {
       "name": "sites/inna-volos/site.min.css.br",
-      "bytes": 39967
+      "bytes": 40016
     },
     {
       "name": "sites/inna-volos/site.min.css.gz",
-      "bytes": 51564
+      "bytes": 51601
     },
     {
       "name": "sites/inna-volos/site.min.js",
@@ -708,7 +708,7 @@
     },
     {
       "name": "sites/inna-volos/speaker-photo-v1.css",
-      "bytes": 3065
+      "bytes": 3327
     },
     {
       "name": "sites/inna-volos/styles.css",

@@ -66,12 +66,27 @@
   display: none;
 }
 
-.final-cta .final-cta-portrait { border-radius: 0; }
+.final-cta .final-cta-portrait {
+  width: min(100%, 426px);
+  height: auto;
+  margin-inline: auto;
+  align-self: center;
+  overflow: visible;
+  border-radius: 0;
+}
 
 .final-cta .final-cta-portrait img {
+  height: auto;
+  object-fit: contain;
   object-position: 50% 0%;
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+.final-cta .final-cta-portrait figcaption {
+  position: static;
+  margin: 20px 0 24px;
+  padding-left: 18px;
 }
 
 @media (min-width: 681px) and (max-width: 1120px) {
